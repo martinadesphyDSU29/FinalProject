@@ -43,9 +43,9 @@
             listBoxInventory.Font = new Font("Segoe UI", 14F);
             listBoxInventory.ForeColor = Color.White;
             listBoxInventory.FormattingEnabled = true;
-            listBoxInventory.Location = new Point(446, 59);
+            listBoxInventory.Location = new Point(446, 21);
             listBoxInventory.Name = "listBoxInventory";
-            listBoxInventory.Size = new Size(410, 422);
+            listBoxInventory.Size = new Size(410, 460);
             listBoxInventory.TabIndex = 0;
             listBoxInventory.SelectedIndexChanged += listBoxInventory_SelectedIndexChanged;
             // 

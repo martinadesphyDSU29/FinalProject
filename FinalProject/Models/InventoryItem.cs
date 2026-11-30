@@ -12,6 +12,10 @@ namespace FinalProject.Models
         public int Quantity { get; set; }
         public int MinimumQuantity { get; set; }
         public DateTime PurchaseDate { get; set; }
+        public override string ToString()
+        {
+            return $"{ItemID} - {Name}";
+        }
 
         // Constructor
         protected InventoryItem(int itemID, string name,

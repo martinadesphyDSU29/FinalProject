@@ -35,7 +35,9 @@ namespace FinalProject.Forms
             // Checks if the item ID is valid
             if (!int.TryParse(textBoxItemID.Text, out int itemID) || itemID <= 0)
             {
-                MessageBox.Show("Please enter a valid item ID.");
+                MessageBox.Show("Please enter a valid item ID.\n"+ 
+                    "Item ID must be a positive whole number.\n"+ 
+                    "Example: 101");
                 return;
             }
 

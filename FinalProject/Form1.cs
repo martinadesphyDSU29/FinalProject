@@ -16,7 +16,7 @@ namespace FinalProject
 
         private void Form1_Load(object sender, EventArgs e)
         {
-
+            DisplayInventory();
         }
 
         // Displays all inventory items
@@ -66,7 +66,12 @@ namespace FinalProject
 
         private void buttonRemoveItem_Click(object sender, EventArgs e)
         {
+            // Opens the Remove Item form
+            using RemoveItemForm removeItemForm = new RemoveItemForm(inventoryManager);
+            removeItemForm.ShowDialog();
 
+            // Refreshes the inventory list
+            DisplayInventory();
         }
 
         private void buttonSearchItem_Click(object sender, EventArgs e)
