@@ -14,21 +14,11 @@ namespace FinalProject.Forms
     {
         // Accesses the inventory from the main STOCKY form
         private InventoryManager inventoryManager;
-        private void LoadInventory()
-        {
-            // Clear the listbox to avoid duplicates
-            listBoxInventory.Items.Clear();
 
-            // Display all the items stored in the inventory
-            foreach (var item in inventoryManager.GetAllItems())
-            {
-                listBoxInventory.Items.Add(item);
-            }
-        }
         public RemoveItemForm(InventoryManager inventoryManager)
         {
-            InitializeComponent();
             this.inventoryManager = inventoryManager;
+            InitializeComponent();
 
             // Adds the available categories
             comboBoxCategory.Items.Add("Office Supply");
@@ -61,21 +51,47 @@ namespace FinalProject.Forms
                 return;
             }
 
+            // Gets the additional notes
+            string notes = textBoxNotes.Text.Trim();
+
+            // Stores the original quantity
+            int previousQuantity = item.Quantity;
+
             // Subtracts the quantity from the current inventory
             item.Quantity -= removeQuantity;
 
-            // Displays the updated quantity
-            labelQuantityValue.Text = item.Quantity.ToString();
+            // Displays the removal details
+            string message = $"Item ID: {item.ItemID}\n" +
+                             $"Item Name: {item.Name}\n" +
+                             $"Category: {item.GetItemCategory()}\n" +
+                             $"Previous Quantity: {previousQuantity}\n" +
+                             $"Removed Quantity: {removeQuantity}\n" +
+                             $"Remaining Quantity: {item.Quantity}\n" +
+                             $"Date: {DateTime.Now}\n";
+
+            // Includes notes if the user entered any
+            if (!string.IsNullOrWhiteSpace(notes))
+            {
+                message += $"Additional Notes: {notes}";
+            }
+            else
+            {
+                message += "Additional Notes: None";
+            }
+
+            // Displays the removal summary
+            MessageBox.Show(message, "Item Successfully Removed");
 
             // Refreshes the inventory list
             DisplayInventory();
 
-            MessageBox.Show($"{removeQuantity} item(s) successfully removed.");
+            // Clears the notes after removal
+            textBoxNotes.Clear();
         }
 
         private void buttonCancel_Click(object sender, EventArgs e)
         {
-            // Close the current form
+            // Closes the current form
             this.Close();
         }
 
@@ -101,8 +117,14 @@ namespace FinalProject.Forms
             else
             {
                 labelQuantityValue.Text = "0";
+
+                // Resets the quantity input
+                numericUpDownQuantity.Minimum = 0;
+                numericUpDownQuantity.Value = 0;
+                numericUpDownQuantity.Maximum = 0;
             }
         }
+
         private void DisplayInventory()
         {
             // Clears the listbox to avoid duplicates
@@ -117,7 +139,7 @@ namespace FinalProject.Forms
                 return;
             }
 
-            // Uses ToString() to display the item ID and name
+            // Displays the item ID and name using ToString()
             listBoxInventory.DisplayMember = "";
 
             // Goes through all the inventory items

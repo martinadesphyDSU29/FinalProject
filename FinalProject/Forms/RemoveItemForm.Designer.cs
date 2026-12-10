@@ -41,6 +41,8 @@
             labelCategory = new Label();
             comboBoxCategory = new ComboBox();
             labelSelectItem = new Label();
+            labelNotes = new Label();
+            textBoxNotes = new TextBox();
             ((System.ComponentModel.ISupportInitialize)numericUpDownQuantity).BeginInit();
             SuspendLayout();
             // 
@@ -75,7 +77,7 @@
             // buttonRemoveItem
             // 
             buttonRemoveItem.Font = new Font("Segoe UI", 12F);
-            buttonRemoveItem.Location = new Point(168, 417);
+            buttonRemoveItem.Location = new Point(172, 594);
             buttonRemoveItem.Name = "buttonRemoveItem";
             buttonRemoveItem.Size = new Size(184, 52);
             buttonRemoveItem.TabIndex = 3;
@@ -86,7 +88,7 @@
             // buttonCancel
             // 
             buttonCancel.Font = new Font("Segoe UI", 12F);
-            buttonCancel.Location = new Point(358, 417);
+            buttonCancel.Location = new Point(362, 594);
             buttonCancel.Name = "buttonCancel";
             buttonCancel.Size = new Size(181, 52);
             buttonCancel.TabIndex = 4;
@@ -165,11 +167,30 @@
             labelSelectItem.TabIndex = 12;
             labelSelectItem.Text = "Select Item:";
             // 
+            // labelNotes
+            // 
+            labelNotes.AutoSize = true;
+            labelNotes.Location = new Point(12, 399);
+            labelNotes.Name = "labelNotes";
+            labelNotes.Size = new Size(234, 25);
+            labelNotes.TabIndex = 13;
+            labelNotes.Text = "Additional Notes (Optional):";
+            // 
+            // textBoxNotes
+            // 
+            textBoxNotes.Location = new Point(12, 427);
+            textBoxNotes.Multiline = true;
+            textBoxNotes.Name = "textBoxNotes";
+            textBoxNotes.Size = new Size(531, 148);
+            textBoxNotes.TabIndex = 14;
+            // 
             // RemoveItemForm
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(555, 488);
+            ClientSize = new Size(555, 668);
+            Controls.Add(textBoxNotes);
+            Controls.Add(labelNotes);
             Controls.Add(labelSelectItem);
             Controls.Add(comboBoxCategory);
             Controls.Add(labelCategory);
@@ -206,5 +227,7 @@
         private Label labelCategory;
         private ComboBox comboBoxCategory;
         private Label labelSelectItem;
+        private Label labelNotes;
+        private TextBox textBoxNotes;
     }
 }

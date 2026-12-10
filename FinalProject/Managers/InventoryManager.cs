@@ -41,7 +41,37 @@ namespace FinalProject.Managers
                 SaveInventory();
             }
         }
+        // Records a purchase for an existing item
+        public bool RecordPurchase(int itemID,
+            int purchasedQuantity, DateTime purchaseDate)
+        {
+            // Finds the selected item
+            InventoryItem? item = inventoryItems.Find(
+                x => x.ItemID == itemID);
 
+            // Checks if the item and quantity are valid
+            if (item == null || purchasedQuantity <= 0)
+            {
+                return false;
+            }
+
+            // Prevents the quantity from exceeding the integer limit
+            if (purchasedQuantity > int.MaxValue - item.Quantity)
+            {
+                return false;
+            }
+
+            // Adds the purchased quantity
+            item.Quantity += purchasedQuantity;
+
+            // Updates the purchase date
+            item.PurchaseDate = purchaseDate;
+
+            // Saves it
+            SaveInventory();
+
+            return true;
+        }
         // Returns all inventory items
         public List<InventoryItem> GetAllItems()
         {

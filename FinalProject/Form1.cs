@@ -89,7 +89,14 @@ namespace FinalProject
 
         private void buttonRecordPurchase_Click(object sender, EventArgs e)
         {
+            // Opens the Record Purchase form
+            using RecordPurchaseForm recordPurchaseForm =
+                new RecordPurchaseForm(inventoryManager);
 
+            recordPurchaseForm.ShowDialog();
+
+            // Refreshes the inventory
+            DisplayInventory();
         }
 
         private void buttonCheckRestock_Click(object sender, EventArgs e)
