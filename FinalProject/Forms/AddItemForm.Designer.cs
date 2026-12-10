@@ -201,7 +201,7 @@
             Controls.Add(textBoxItemID);
             Controls.Add(Label);
             Name = "AddItemForm";
-            Text = "Add Item Form";
+            Text = "STOCKY - Add Item";
             ((System.ComponentModel.ISupportInitialize)numericQuantity).EndInit();
             ((System.ComponentModel.ISupportInitialize)numericMinimumQuantity).EndInit();
             ResumeLayout(false);

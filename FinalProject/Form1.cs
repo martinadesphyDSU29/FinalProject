@@ -42,7 +42,11 @@ namespace FinalProject
 
         private void buttonViewInventory_Click(object sender, EventArgs e)
         {
-            DisplayInventory();
+            // Opens the View Inventory form
+            using ViewInventoryForm viewInventoryForm =
+                new ViewInventoryForm(inventoryManager);
+
+            viewInventoryForm.ShowDialog();
         }
 
         private void buttonAddItem_Click(object sender, EventArgs e)
@@ -76,7 +80,11 @@ namespace FinalProject
 
         private void buttonSearchItem_Click(object sender, EventArgs e)
         {
+            // Opens the Search Item form
+            using SearchItemForm searchItemForm =
+                new SearchItemForm(inventoryManager);
 
+            searchItemForm.ShowDialog();
         }
 
         private void buttonRecordPurchase_Click(object sender, EventArgs e)

@@ -184,7 +184,7 @@
             Controls.Add(labelInstructions);
             Controls.Add(labelTitle);
             Name = "RemoveItemForm";
-            Text = "RemoveItemForm";
+            Text = "STOCKY - Remove Item";
             Load += RemoveItemForm_Load;
             ((System.ComponentModel.ISupportInitialize)numericUpDownQuantity).EndInit();
             ResumeLayout(false);

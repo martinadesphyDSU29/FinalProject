@@ -58,44 +58,57 @@
             // 
             // comboBoxCategory
             // 
+            comboBoxCategory.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBoxCategory.Font = new Font("Segoe UI", 12F);
             comboBoxCategory.FormattingEnabled = true;
+            comboBoxCategory.Items.AddRange(new object[] { "All Categories", "Office Supply", "Cleaning Supply", "Equipment" });
             comboBoxCategory.Location = new Point(111, 63);
             comboBoxCategory.Name = "comboBoxCategory";
             comboBoxCategory.Size = new Size(677, 40);
             comboBoxCategory.TabIndex = 2;
+            comboBoxCategory.SelectedIndexChanged += comboBoxCategory_SelectedIndexChanged;
             // 
             // dataGridViewInventory
             // 
+            dataGridViewInventory.AllowUserToAddRows = false;
+            dataGridViewInventory.AllowUserToDeleteRows = false;
+            dataGridViewInventory.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dataGridViewInventory.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewInventory.Location = new Point(12, 109);
+            dataGridViewInventory.MultiSelect = false;
             dataGridViewInventory.Name = "dataGridViewInventory";
+            dataGridViewInventory.ReadOnly = true;
+            dataGridViewInventory.RowHeadersVisible = false;
             dataGridViewInventory.RowHeadersWidth = 62;
-            dataGridViewInventory.Size = new Size(776, 225);
+            dataGridViewInventory.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGridViewInventory.Size = new Size(974, 274);
             dataGridViewInventory.TabIndex = 3;
+            dataGridViewInventory.CellContentClick += dataGridViewInventory_CellContentClick;
             // 
             // buttonClose
             // 
             buttonClose.Font = new Font("Segoe UI", 12F);
-            buttonClose.Location = new Point(624, 389);
+            buttonClose.Location = new Point(844, 389);
             buttonClose.Name = "buttonClose";
             buttonClose.Size = new Size(142, 49);
             buttonClose.TabIndex = 4;
             buttonClose.Text = "Close";
             buttonClose.UseVisualStyleBackColor = true;
+            buttonClose.Click += buttonClose_Click;
             // 
             // ViewInventoryForm
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(998, 450);
             Controls.Add(buttonClose);
             Controls.Add(dataGridViewInventory);
             Controls.Add(comboBoxCategory);
             Controls.Add(labelCategory);
             Controls.Add(labelTitle);
             Name = "ViewInventoryForm";
-            Text = "View Inventory Form";
+            Text = "STOCKY - View Inventory";
+            Load += ViewInventoryForm_Load;
             ((System.ComponentModel.ISupportInitialize)dataGridViewInventory).EndInit();
             ResumeLayout(false);
             PerformLayout();
