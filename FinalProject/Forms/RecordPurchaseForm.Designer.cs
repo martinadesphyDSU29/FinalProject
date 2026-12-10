@@ -78,7 +78,7 @@
             // 
             comboBoxCategory.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBoxCategory.FormattingEnabled = true;
-            comboBoxCategory.Items.AddRange(new object[] { "Office Supply", "", "Cleaning Supply", "", "Equipment" });
+            comboBoxCategory.Items.AddRange(new object[] { "Office Supply", "Cleaning Supply", "Equipment" });
             comboBoxCategory.Location = new Point(197, 73);
             comboBoxCategory.Name = "comboBoxCategory";
             comboBoxCategory.Size = new Size(258, 33);

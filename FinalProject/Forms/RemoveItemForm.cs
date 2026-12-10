@@ -79,14 +79,14 @@ namespace FinalProject.Forms
                 message += "Additional Notes: None";
             }
 
+            // Saves the updated inventory
+            inventoryManager.SaveInventory();
+
             // Displays the removal summary
             MessageBox.Show(message, "Item Successfully Removed");
 
-            // Refreshes the inventory list
-            DisplayInventory();
-
-            // Clears the notes after removal
-            textBoxNotes.Clear();
+            // Resets the form
+            ResetForm();
         }
 
         private void buttonCancel_Click(object sender, EventArgs e)
@@ -175,6 +175,27 @@ namespace FinalProject.Forms
 
             // Displays items from the selected category
             DisplayInventory();
+        }
+        // Resets the form after removing an item
+        // Resets the form after removing an item
+        private void ResetForm()
+        {
+            // Clears the selected category
+            comboBoxCategory.SelectedIndex = -1;
+
+            // Clears the inventory list
+            listBoxInventory.Items.Clear();
+
+            // Resets the current quantity
+            labelQuantityValue.Text = "0";
+
+            // Resets the quantity input
+            numericUpDownQuantity.Minimum = 0;
+            numericUpDownQuantity.Value = 0;
+            numericUpDownQuantity.Maximum = 0;
+
+            // Clears additional notes
+            textBoxNotes.Clear();
         }
     }
 }

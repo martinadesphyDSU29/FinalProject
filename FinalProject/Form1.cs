@@ -101,7 +101,11 @@ namespace FinalProject
 
         private void buttonCheckRestock_Click(object sender, EventArgs e)
         {
+            // Opens the Check Restock form
+            using CheckRestockForm checkRestockForm =
+                new CheckRestockForm(inventoryManager);
 
+            checkRestockForm.ShowDialog();
         }
     }
 }

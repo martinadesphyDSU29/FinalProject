@@ -43,16 +43,16 @@
             listBoxInventory.Font = new Font("Segoe UI", 14F);
             listBoxInventory.ForeColor = Color.White;
             listBoxInventory.FormattingEnabled = true;
-            listBoxInventory.Location = new Point(446, 21);
+            listBoxInventory.Location = new Point(343, 21);
             listBoxInventory.Name = "listBoxInventory";
-            listBoxInventory.Size = new Size(410, 460);
+            listBoxInventory.Size = new Size(431, 460);
             listBoxInventory.TabIndex = 0;
             listBoxInventory.SelectedIndexChanged += listBoxInventory_SelectedIndexChanged;
             // 
             // buttonAddItem
             // 
             buttonAddItem.Font = new Font("Segoe UI", 14F);
-            buttonAddItem.Location = new Point(12, 59);
+            buttonAddItem.Location = new Point(12, 75);
             buttonAddItem.Name = "buttonAddItem";
             buttonAddItem.Size = new Size(294, 50);
             buttonAddItem.TabIndex = 1;
@@ -75,7 +75,7 @@
             // buttonViewInventory
             // 
             buttonViewInventory.Font = new Font("Segoe UI", 14F);
-            buttonViewInventory.Location = new Point(12, 5);
+            buttonViewInventory.Location = new Point(12, 21);
             buttonViewInventory.Name = "buttonViewInventory";
             buttonViewInventory.Size = new Size(294, 50);
             buttonViewInventory.TabIndex = 3;
@@ -86,7 +86,7 @@
             // buttonRemoveItem
             // 
             buttonRemoveItem.Font = new Font("Segoe UI", 14F);
-            buttonRemoveItem.Location = new Point(12, 115);
+            buttonRemoveItem.Location = new Point(12, 131);
             buttonRemoveItem.Name = "buttonRemoveItem";
             buttonRemoveItem.Size = new Size(294, 50);
             buttonRemoveItem.TabIndex = 4;
@@ -97,7 +97,7 @@
             // buttonSearchItem
             // 
             buttonSearchItem.Font = new Font("Segoe UI", 14F);
-            buttonSearchItem.Location = new Point(12, 171);
+            buttonSearchItem.Location = new Point(12, 187);
             buttonSearchItem.Name = "buttonSearchItem";
             buttonSearchItem.Size = new Size(294, 50);
             buttonSearchItem.TabIndex = 5;
@@ -108,7 +108,7 @@
             // buttonCheckRestock
             // 
             buttonCheckRestock.Font = new Font("Segoe UI", 14F);
-            buttonCheckRestock.Location = new Point(12, 283);
+            buttonCheckRestock.Location = new Point(12, 299);
             buttonCheckRestock.Name = "buttonCheckRestock";
             buttonCheckRestock.Size = new Size(294, 50);
             buttonCheckRestock.TabIndex = 6;
@@ -119,7 +119,7 @@
             // buttonRecordPurchase
             // 
             buttonRecordPurchase.Font = new Font("Segoe UI", 14F);
-            buttonRecordPurchase.Location = new Point(12, 227);
+            buttonRecordPurchase.Location = new Point(12, 243);
             buttonRecordPurchase.Name = "buttonRecordPurchase";
             buttonRecordPurchase.Size = new Size(294, 50);
             buttonRecordPurchase.TabIndex = 7;
@@ -132,7 +132,7 @@
             AutoScaleDimensions = new SizeF(11F, 28F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Control;
-            ClientSize = new Size(880, 504);
+            ClientSize = new Size(788, 504);
             Controls.Add(buttonRecordPurchase);
             Controls.Add(buttonCheckRestock);
             Controls.Add(buttonSearchItem);
