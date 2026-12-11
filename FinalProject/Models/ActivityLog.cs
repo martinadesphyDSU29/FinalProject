@@ -17,7 +17,7 @@ namespace FinalProject.Models
         // Displays the activity in the listbox
         public override string ToString()
         {
-            return $"{Date:g} | {Action} | ID: {ItemID} | " +
+            return $"{Date:g} | {Action} | " +
                    $"{ItemName} | Qty: {Quantity} | {Notes}";
         }
     }

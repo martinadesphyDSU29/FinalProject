@@ -1,4 +1,6 @@
 ﻿
+using FinalProject.Managers;
+using FinalProject.Models;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -6,18 +8,22 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using FinalProject.Models;
+
 
 namespace FinalProject.Forms
 {
     public partial class AddItemForm : Form
     {
+        // Accesses the inventory from the main STOCKY form
+        private InventoryManager inventoryManager;
+
         // Stores the newly created inventory item
         public InventoryItem? NewItem { get; private set; }
 
-        public AddItemForm()
+        public AddItemForm(InventoryManager inventoryManager)
         {
             InitializeComponent();
+            this.inventoryManager = inventoryManager;
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -35,10 +41,22 @@ namespace FinalProject.Forms
             // Checks if the item ID is valid
             if (!int.TryParse(textBoxItemID.Text, out int itemID) || itemID <= 0)
             {
-                MessageBox.Show("Please enter a valid item ID.\n"+ 
-                    "Item ID must be a positive whole number.\n"+ 
+                MessageBox.Show("Please enter a valid item ID.\n" +
+                    "Item ID must be a positive whole number.\n" +
                     "Example: 101");
                 return;
+            }
+
+            // Checks if the item ID is already being used
+            foreach (var item in inventoryManager.GetAllItems())
+            {
+                if (item.ItemID == itemID)
+                {
+                    MessageBox.Show("Item ID " + itemID + " is already being used.\n" +
+                        "Existing Item: " + item.Name + "\n" +
+                        "Please enter a different Item ID.");
+                    return;
+                }
             }
 
             // Gets the information entered by the user

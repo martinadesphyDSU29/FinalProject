@@ -149,19 +149,47 @@ namespace FinalProject.Forms
 
             if (success)
             {
+                // Records the purchase in the activity log
+                inventoryManager.AddActivity(
+                    "Purchased",
+                    item,
+                    purchasedQuantity,
+                    "Purchase recorded on " + purchaseDate.ToShortDateString());
+
                 MessageBox.Show(
                     "Purchase recorded successfully!");
 
-                // Resets the purchased quantity
-                numericPurchasedQuantity.Value = 1;
-
-                // Updates the displayed quantities
-                UpdateQuantity();
+                // Clears the form after a successful purchase
+                ResetForm();
             }
             else
             {
                 MessageBox.Show("Unable to record purchase.");
             }
+        }
+        // Resets the form after recording a purchase
+        private void ResetForm()
+        {
+            // Temporarily disables automatic updates
+            isReady = false;
+
+            // Clears the selected category and item
+            comboBoxCategory.SelectedIndex = -1;
+            comboBoxItem.Items.Clear();
+            comboBoxItem.SelectedIndex = -1;
+
+            // Resets the purchased quantity
+            numericPurchasedQuantity.Value = 1;
+
+            // Resets the purchase date
+            dateTimePickerPurchaseDate.Value = DateTime.Today;
+
+            // Resets the displayed quantities
+            labelCurrentQuantityValue.Text = "0";
+            labelUpdatedQuantityValue.Text = "0";
+
+            // Enables automatic updates again
+            isReady = true;
         }
 
         private void buttonClose_Click(

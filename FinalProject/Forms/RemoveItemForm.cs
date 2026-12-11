@@ -23,7 +23,7 @@ namespace FinalProject.Forms
             // Adds the available categories
             comboBoxCategory.Items.Add("Office Supply");
             comboBoxCategory.Items.Add("Cleaning Supply");
-            comboBoxCategory.Items.Add("Equipment Supply");
+            comboBoxCategory.Items.Add("Equipment");
 
             // No category is selected at first
             comboBoxCategory.SelectedIndex = -1;
@@ -180,7 +180,6 @@ namespace FinalProject.Forms
             DisplayInventory();
         }
         // Resets the form after removing an item
-        // Resets the form after removing an item
         private void ResetForm()
         {
             // Clears the selected category
@@ -199,6 +198,33 @@ namespace FinalProject.Forms
 
             // Clears additional notes
             textBoxNotes.Clear();
+        }
+
+        private void comboBoxCategory_SelectedIndexChanged_1(object sender, EventArgs e)
+        {
+            // Resets the current quantity
+            labelQuantityValue.Text = "0";
+
+            // Displays items from the selected category
+            DisplayInventory();
+        }
+
+        private void comboBoxCategory_SelectedIndexChanged_2(object sender, EventArgs e)
+        {
+            // Clears the listbox before displaying items
+            listBoxInventory.Items.Clear();
+
+            // Gets the selected category
+            string selectedCategory = comboBoxCategory.Text;
+
+            // Displays items under the selected category
+            foreach (var item in inventoryManager.GetAllItems())
+            {
+                if (item.GetItemCategory() == selectedCategory)
+                {
+                    listBoxInventory.Items.Add(item);
+                }
+            }
         }
     }
 }

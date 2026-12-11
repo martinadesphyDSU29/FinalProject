@@ -39,10 +39,10 @@
             numericUpDownQuantity = new NumericUpDown();
             label1 = new Label();
             labelCategory = new Label();
-            comboBoxCategory = new ComboBox();
             labelSelectItem = new Label();
             labelNotes = new Label();
             textBoxNotes = new TextBox();
+            comboBoxCategory = new ComboBox();
             ((System.ComponentModel.ISupportInitialize)numericUpDownQuantity).BeginInit();
             SuspendLayout();
             // 
@@ -149,15 +149,6 @@
             labelCategory.TabIndex = 10;
             labelCategory.Text = "Select Category:";
             // 
-            // comboBoxCategory
-            // 
-            comboBoxCategory.FormattingEnabled = true;
-            comboBoxCategory.Location = new Point(16, 128);
-            comboBoxCategory.Name = "comboBoxCategory";
-            comboBoxCategory.Size = new Size(527, 33);
-            comboBoxCategory.TabIndex = 11;
-            comboBoxCategory.SelectedIndexChanged += comboBoxCategory_SelectedIndexChanged;
-            // 
             // labelSelectItem
             // 
             labelSelectItem.AutoSize = true;
@@ -184,15 +175,25 @@
             textBoxNotes.Size = new Size(531, 148);
             textBoxNotes.TabIndex = 14;
             // 
+            // comboBoxCategory
+            // 
+            comboBoxCategory.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBoxCategory.FormattingEnabled = true;
+            comboBoxCategory.Location = new Point(12, 128);
+            comboBoxCategory.Name = "comboBoxCategory";
+            comboBoxCategory.Size = new Size(527, 33);
+            comboBoxCategory.TabIndex = 15;
+            comboBoxCategory.SelectedIndexChanged += comboBoxCategory_SelectedIndexChanged_2;
+            // 
             // RemoveItemForm
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(555, 668);
+            Controls.Add(comboBoxCategory);
             Controls.Add(textBoxNotes);
             Controls.Add(labelNotes);
             Controls.Add(labelSelectItem);
-            Controls.Add(comboBoxCategory);
             Controls.Add(labelCategory);
             Controls.Add(label1);
             Controls.Add(numericUpDownQuantity);
@@ -225,9 +226,9 @@
         private NumericUpDown numericUpDownQuantity;
         private Label label1;
         private Label labelCategory;
-        private ComboBox comboBoxCategory;
         private Label labelSelectItem;
         private Label labelNotes;
         private TextBox textBoxNotes;
+        private ComboBox comboBoxCategory;
     }
 }

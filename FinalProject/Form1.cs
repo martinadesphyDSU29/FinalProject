@@ -79,7 +79,7 @@ namespace FinalProject
         private void buttonAddItem_Click(object sender, EventArgs e)
         {
             // Opens the Add Item form
-            using AddItemForm addItemForm = new AddItemForm();
+            AddItemForm addItemForm = new AddItemForm(inventoryManager);
 
             // Checks if an item was successfully created
             if (addItemForm.ShowDialog() == DialogResult.OK
