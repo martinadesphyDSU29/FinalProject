@@ -109,7 +109,7 @@
             // 
             comboBoxCategory.Font = new Font("Segoe UI", 12F);
             comboBoxCategory.FormattingEnabled = true;
-            comboBoxCategory.Items.AddRange(new object[] { "", "", "Cleaning Supply", "Equipment", "Office Supply" });
+            comboBoxCategory.Items.AddRange(new object[] { "Cleaning Supply", "Equipment", "Office Supply" });
             comboBoxCategory.Location = new Point(12, 234);
             comboBoxCategory.Name = "comboBoxCategory";
             comboBoxCategory.Size = new Size(776, 40);

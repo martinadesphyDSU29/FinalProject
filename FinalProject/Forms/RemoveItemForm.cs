@@ -82,6 +82,9 @@ namespace FinalProject.Forms
             // Saves the updated inventory
             inventoryManager.SaveInventory();
 
+            // Records the removal in the activity history
+            inventoryManager.AddActivity("Removed", item, removeQuantity, notes);
+
             // Displays the removal summary
             MessageBox.Show(message, "Item Successfully Removed");
 

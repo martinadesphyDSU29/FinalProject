@@ -12,32 +12,59 @@ namespace FinalProject
         public STOCKY()
         {
             InitializeComponent();
+            DisplayActivityLogs();
         }
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            DisplayInventory();
+            DisplayActivityLogs();
         }
 
-        // Displays all inventory items
-        private void DisplayInventory()
+        // Displays recent inventory activity
+        private void DisplayActivityLogs()
         {
+            // Clears the listbox to avoid duplicates
             listBoxInventory.Items.Clear();
 
-            foreach (InventoryItem item in inventoryManager.GetAllItems())
+            // Displays saved activity records
+            foreach (var activity in inventoryManager.GetActivityLogs())
             {
-                listBoxInventory.Items.Add(
-                    $"{item.ItemID} | {item.Name} | {item.GetItemCategory()} | Quantity: {item.Quantity}");
+                listBoxInventory.Items.Add(activity);
             }
         }
         private void listBoxInventory_SelectedIndexChanged(object sender, EventArgs e)
         {
-
+            
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
+            // Checks if the inventory is already empty
+            if (inventoryManager.GetAllItems().Count == 0)
+            {
+                MessageBox.Show("The inventory is already empty.");
+                return;
+            }
 
+            // Asks for confirmation before clearing
+            DialogResult result = MessageBox.Show(
+                "Are you sure you want to clear the entire inventory?\n" +
+                "This action cannot be undone.",
+                "Clear Inventory",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning,
+                MessageBoxDefaultButton.Button2);
+
+            // Clears the inventory if Yes is selected
+            if (result == DialogResult.Yes)
+            {
+                inventoryManager.ClearInventory();
+
+                // Refreshes the activity history
+                DisplayActivityLogs();
+
+                MessageBox.Show("Inventory successfully cleared.");
+            }
         }
 
         private void buttonViewInventory_Click(object sender, EventArgs e)
@@ -61,8 +88,8 @@ namespace FinalProject
                 // Adds the item to inventory
                 inventoryManager.AddItem(addItemForm.NewItem);
 
-                // Updates the inventory list
-                DisplayInventory();
+                // Updates the activity log
+                DisplayActivityLogs();
 
                 MessageBox.Show("Item successfully added!");
             }
@@ -74,8 +101,8 @@ namespace FinalProject
             using RemoveItemForm removeItemForm = new RemoveItemForm(inventoryManager);
             removeItemForm.ShowDialog();
 
-            // Refreshes the inventory list
-            DisplayInventory();
+            // Refreshes the activity log
+            DisplayActivityLogs();
         }
 
         private void buttonSearchItem_Click(object sender, EventArgs e)
@@ -95,8 +122,8 @@ namespace FinalProject
 
             recordPurchaseForm.ShowDialog();
 
-            // Refreshes the inventory
-            DisplayInventory();
+            // Refreshes the activity
+            DisplayActivityLogs();
         }
 
         private void buttonCheckRestock_Click(object sender, EventArgs e)

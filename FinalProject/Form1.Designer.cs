@@ -41,11 +41,13 @@
             // listBoxInventory
             // 
             listBoxInventory.Font = new Font("Segoe UI", 14F);
-            listBoxInventory.ForeColor = Color.White;
+            listBoxInventory.ForeColor = Color.Black;
             listBoxInventory.FormattingEnabled = true;
+            listBoxInventory.HorizontalScrollbar = true;
             listBoxInventory.Location = new Point(343, 21);
             listBoxInventory.Name = "listBoxInventory";
-            listBoxInventory.Size = new Size(431, 460);
+            listBoxInventory.ScrollAlwaysVisible = true;
+            listBoxInventory.Size = new Size(741, 460);
             listBoxInventory.TabIndex = 0;
             listBoxInventory.SelectedIndexChanged += listBoxInventory_SelectedIndexChanged;
             // 
@@ -132,7 +134,7 @@
             AutoScaleDimensions = new SizeF(11F, 28F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.Control;
-            ClientSize = new Size(788, 504);
+            ClientSize = new Size(1105, 504);
             Controls.Add(buttonRecordPurchase);
             Controls.Add(buttonCheckRestock);
             Controls.Add(buttonSearchItem);

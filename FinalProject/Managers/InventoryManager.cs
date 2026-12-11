@@ -1,5 +1,6 @@
 ﻿using FinalProject.Models;
 using System;
+using System.IO;
 using System.Collections.Generic;
 using System.Text;
 using System.Text.Json;
@@ -17,10 +18,19 @@ namespace FinalProject.Managers
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "STOCKY", "Data", "inventory.json");
 
+        // Stores all inventory activity records
+        private List<ActivityLog> activityLogs = new List<ActivityLog>();
+
+        // Location where activity records will be saved
+        private readonly string activityFilePath = Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "STOCKY", "Data", "activityLog.json");
+
         // Loads saved inventory when STOCKY starts
         public InventoryManager()
         {
             LoadInventory();
+            LoadActivityLogs();
         }
 
         // Adds a new item
@@ -28,6 +38,9 @@ namespace FinalProject.Managers
         {
             inventoryItems.Add(item);
             SaveInventory();
+
+            // Records the added item in the activity history
+            AddActivity("Added", item, item.Quantity);
         }
 
         // Removes an item using its ID
@@ -77,6 +90,22 @@ namespace FinalProject.Managers
         public List<InventoryItem> GetAllItems()
         {
             return inventoryItems;
+        }
+        // Clears all items from the inventory
+        public void ClearInventory()
+        {
+            // Records the removed items in the activity history
+            foreach (InventoryItem item in inventoryItems)
+            {
+                AddActivity("Cleared", item, item.Quantity,
+                    "Inventory cleared by user.");
+            }
+
+            // Removes all inventory items
+            inventoryItems.Clear();
+
+            // Saves the empty inventory
+            SaveInventory();
         }
 
         // Searches for an item by name
@@ -162,6 +191,59 @@ namespace FinalProject.Managers
                         quantity, minimumQuantity, purchaseDate));
                 }
             }
+        }
+
+        // Saves activity records to the JSON file
+        private void SaveActivityLogs()
+        {
+            Directory.CreateDirectory(
+                Path.GetDirectoryName(activityFilePath)!);
+
+            string json = JsonSerializer.Serialize(activityLogs,
+                new JsonSerializerOptions
+                {
+                    WriteIndented = true
+                });
+
+            File.WriteAllText(activityFilePath, json);
+        }
+
+        // Loads saved activity records
+        private void LoadActivityLogs()
+        {
+            if (File.Exists(activityFilePath))
+            {
+                string json = File.ReadAllText(activityFilePath);
+
+                activityLogs = JsonSerializer.Deserialize<List<ActivityLog>>(json)
+                    ?? new List<ActivityLog>();
+            }
+        }
+
+        // Records an inventory update
+        public void AddActivity(string action, InventoryItem item,
+            int quantity, string notes = "")
+        {
+            ActivityLog activity = new ActivityLog
+            {
+                Date = DateTime.Now,
+                Action = action,
+                ItemID = item.ItemID,
+                ItemName = item.Name,
+                Quantity = quantity,
+                Notes = notes
+            };
+
+            // Displays the newest records first
+            activityLogs.Insert(0, activity);
+
+            SaveActivityLogs();
+        }
+
+        // Returns all activity records
+        public List<ActivityLog> GetActivityLogs()
+        {
+            return activityLogs;
         }
     }
 }
